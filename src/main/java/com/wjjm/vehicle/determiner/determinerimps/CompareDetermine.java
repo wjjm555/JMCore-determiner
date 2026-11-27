@@ -8,17 +8,19 @@ public class CompareDetermine<I> extends Determine<I> {
     private final Compare<I> compare;
 
     public CompareDetermine(Compare<I> compare) {
+        if (compare == null) throw new IllegalArgumentException("compare must not be null");
         this.compare = compare;
     }
 
     @Override
     public boolean determine() {
+        if (getSource() == null) return false;
         return compare.compare(getSource());
     }
 
     @Override
     public void transmissionListener() {
-        if (compare != null) compare.target().setListener(getEncapsulationOnSetListener());
+        compare.target().setListener(getEncapsulationOnSetListener());
     }
 
 }

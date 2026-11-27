@@ -11,15 +11,19 @@ public class LogicalDetermine<I> extends Determine<I> {
 
     @SafeVarargs
     public LogicalDetermine(Logical<I> logical, Determine<I>... determines) {
+        if (logical == null) throw new IllegalArgumentException("logical must not be null");
+        if (determines == null) throw new IllegalArgumentException("determines must not be null");
         this.logical = logical;
         this.determines = determines;
         for (Determine<I> determine : determines) {
+            if (determine == null) throw new IllegalArgumentException("determines must not contain null");
             determine.setEncapsulationSetListener(getEncapsulationOnSetListener());
         }
     }
 
     @Override
     public boolean determine() {
+        if (getSource() == null) return false;
         return logical.logical(getSource(), determines);
     }
 

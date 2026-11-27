@@ -15,6 +15,7 @@ public class NotEqualCompare extends Compare<Number> {
 
     @Override
     public boolean compare(Source<Number> source) {
+        if (source == null || source.getSource() == null || target().getTarget() == null) return false;
         return NumberUtil.compare(source.getSource(), target().getTarget()) != 0;
     }
 }

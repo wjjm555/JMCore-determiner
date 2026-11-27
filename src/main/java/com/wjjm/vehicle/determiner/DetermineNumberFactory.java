@@ -125,6 +125,9 @@ public class DetermineNumberFactory extends DetermineFactory<Number> {
 
         @Override
         public DetermineID compare(@CompareType int compareType, Number target) {
+            if (target == null) {
+                throw new IllegalArgumentException("target must not be null");
+            }
             return compare(compareType, new Target<>(target));
         }
 

@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 public final class Source<S> extends Encapsulation<S> {
 
     public Source(@NonNull S s) {
-        super(s);
+        super(checkNotNull(s, "s must not be null"));
     }
 
     public S getSource() {
@@ -13,6 +13,11 @@ public final class Source<S> extends Encapsulation<S> {
     }
 
     public void setSource(@NonNull S s) {
-        set(s);
+        set(checkNotNull(s, "s must not be null"));
+    }
+
+    private static <S> S checkNotNull(S s, String message) {
+        if (s == null) throw new IllegalArgumentException(message);
+        return s;
     }
 }

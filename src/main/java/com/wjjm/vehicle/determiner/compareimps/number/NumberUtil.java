@@ -28,7 +28,12 @@ final class NumberUtil {
             return Double.compare(a.doubleValue(), b.doubleValue());
         }
 
-        return new BigDecimal(a.toString()).compareTo(new BigDecimal(b.toString()));
+        try {
+            return new BigDecimal(a.toString()).compareTo(new BigDecimal(b.toString()));
+        } catch (NumberFormatException e) {
+            //自定义 Number 子类的 toString 非十进制数字时,回退为 double 近似比较
+            return Double.compare(a.doubleValue(), b.doubleValue());
+        }
     }
 
     private static boolean isNaN(Number n) {

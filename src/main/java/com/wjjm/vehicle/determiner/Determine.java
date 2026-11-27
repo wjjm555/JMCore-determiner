@@ -11,6 +11,7 @@ public abstract class Determine<I> {
     private InnerOnSetListener onEncapsulationSetListener = new InnerOnSetListener();
 
     public final boolean determine(Source<I> i) {
+        if (i == null) throw new IllegalArgumentException("source must not be null");
         source(i);
         return determine();
     }
@@ -24,8 +25,9 @@ public abstract class Determine<I> {
     }
 
     public final void bindSource(Source<I> i) {
+        if (i == null) throw new IllegalArgumentException("source must not be null");
         source(i);
-        if (i != null) i.setListener(onEncapsulationSetListener);
+        i.setListener(onEncapsulationSetListener);
     }
 
     protected final void source(Source<I> i) {
