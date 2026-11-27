@@ -1,10 +1,10 @@
-# WJCore · determiner
+# JMCore · determiner
 
 [中文](README.md) | English
 
 ## 1. Series Introduction
 
-**WJCore** is a series of open-source framework libraries for Android / Java, unified under the `com.wjjm.vehicle` namespace, all released under the Apache License 2.0. Each module in the series has a single responsibility and low coupling, and can be referenced independently as needed.
+**JMCore** is a series of open-source framework libraries for Android / Java, unified under the `com.wjjm.vehicle` namespace, all released under the Apache License 2.0. Each module in the series has a single responsibility and low coupling, and can be referenced independently as needed.
 
 | Module | Description |
 | --- | --- |
@@ -106,7 +106,7 @@ determine.setDetermineListener(result -> Log.i("determiner", "result:" + result)
 
 ```groovy
 dependencies {
-    implementation 'com.github.wjjm555:WJCore-determiner:1.0.0'
+    implementation 'com.github.wjjm555:JMCore-determiner:1.0.0'
 }
 ```
 

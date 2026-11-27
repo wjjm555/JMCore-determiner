@@ -44,7 +44,7 @@ afterEvaluate {
             release(MavenPublication) {
                 from components.release
                 groupId = 'com.github.wjjm555'
-                artifactId = 'WJCore-determiner'
+                artifactId = 'JMCore-determiner'
                 version = '1.0.0'
             }
         }
